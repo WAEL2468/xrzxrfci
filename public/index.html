@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مطاعم قوص — اطلب أونلاين وتابع الدليفري</title>
+<meta name="description" content="اطلب من أشهر مطاعم قوص وتابع الدليفري على الخريطة لحظة بلحظة.">
+<meta name="theme-color" content="#e66b2e">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <a class="logo" href="/"><i>🔥</i><span>مطاعم قوص</span></a>
+  <span class="spacer"></span>
+  <button class="btn" id="btnOrders">🛵 طلباتي</button>
+</div></header>
+
+<main class="wrap" id="view" aria-live="polite"></main>
+
+<div class="cartbar hidden" id="cartbar"><button type="button" class="btn go" id="btnCart"></button></div>
+
+<div class="modal" id="checkout" role="dialog" aria-modal="true" aria-labelledby="coT">
+  <form class="sheet" id="form" autocomplete="on">
+    <div class="sh-head"><h3 id="coT">إتمام الطلب</h3><button type="button" class="x" data-close aria-label="إغلاق">✕</button></div>
+    <div class="sh-body">
+      <div id="coLines"></div>
+      <div class="sum"><span>المجموع</span><b id="coSub"></b></div>
+      <div class="sum"><span>التوصيل</span><b id="coFee"></b></div>
+      <div class="sum t"><span>الإجمالي (كاش عند الاستلام)</span><b id="coTotal"></b></div>
+      <p class="muted" id="coEta"></p>
+      <label class="f">الاسم<input id="name" required maxlength="60" autocomplete="name"></label>
+      <label class="f">رقم الموبايل<input id="phone" type="tel" inputmode="tel" required maxlength="20" autocomplete="tel" dir="ltr" placeholder="010xxxxxxxx"></label>
+      <div class="gps">
+        <div class="row"><b class="sky">📍 موقع التوصيل (GPS)</b><span class="spacer"></span><button type="button" class="btn sky sm" id="btnGps">تحديد موقعي</button></div>
+        <span id="gpsTxt" class="muted">اختياري — بيخلي الكابتن يوصلك أسرع وبتتابعه على الخريطة.</span>
+      </div>
+      <label class="f">العنوان بالتفصيل<textarea id="addr" required rows="2" maxlength="200" placeholder="الشارع، أقرب معلم، الدور..."></textarea></label>
+      <label class="f">ملاحظات (اختياري)<input id="notes" maxlength="200" placeholder="بدون بصل..."></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn go" id="btnSend" type="submit">تأكيد الطلب</button>
+    </div>
+  </form>
+</div>
+
+<div class="modal" id="ordersM" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <div class="sh-head"><h3>طلباتي</h3><button type="button" class="x" data-close aria-label="إغلاق">✕</button></div>
+    <div class="sh-body" id="ordersList"></div>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="/js/customer.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة التحكم</title>
+<meta name="theme-color" content="#e66b2e">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <span class="logo"><i>⚙️</i><span>لوحة التحكم</span></span><span class="spacer"></span>
+  <button type="button" class="btn pri sm hidden" id="save">💾 حفظ التعديلات</button>
+  <button type="button" class="btn sm hidden" id="logout">خروج</button>
+</div></header>
+<main class="wrap" style="padding-bottom:60px">
+  <form id="login" class="card" style="max-width:380px;margin:40px auto;display:grid;gap:12px">
+    <h2>دخول الأدمن</h2>
+    <label class="f">الرقم السري<input id="pin" type="password" autocomplete="current-password" required></label>
+    <p class="err" id="lerr" role="alert"></p>
+    <button class="btn pri" type="submit">دخول</button>
+  </form>
+  <section id="app" class="hidden">
+    <nav class="tabs" id="tabs">
+      <button type="button" class="tab on" data-tab="orders">📦 الطلبات</button>
+      <button type="button" class="tab" data-tab="rests">🍽️ المطاعم والمنيو</button>
+      <button type="button" class="tab" data-tab="drivers">🛵 السائقين</button>
+      <button type="button" class="tab" data-tab="cfg">💰 التوصيل والأسعار</button>
+    </nav>
+    <div id="p-orders"></div>
+    <div id="p-rests" class="hidden"></div>
+    <div id="p-drivers" class="hidden"></div>
+    <div id="p-cfg" class="hidden"></div>
+  </section>
+</main>
+<div class="modal" id="photoM"><div class="sheet"><div class="sh-head"><h3>صورة التسليم</h3><button type="button" class="x" id="closePhoto" aria-label="إغلاق">✕</button></div><div class="sh-body"><img class="photo" id="photoImg" alt="صورة التسليم"></div></div></div>
+<script src="/js/common.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>

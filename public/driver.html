@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>صفحة السائق</title>
+<meta name="theme-color" content="#e66b2e">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <span class="logo"><i>🛵</i><span>صفحة السائق</span></span><span class="spacer"></span>
+  <button class="btn sm hidden" id="logout">خروج</button>
+</div></header>
+<main class="wrap" style="padding-top:16px;padding-bottom:60px">
+  <form id="login" class="card" style="max-width:380px;margin:40px auto;display:grid;gap:12px">
+    <h2>دخول السائق</h2>
+    <label class="f">الرقم السري<input id="pin" type="password" inputmode="numeric" autocomplete="current-password" required></label>
+    <p class="err" id="lerr" role="alert"></p>
+    <button class="btn pri" type="submit">دخول</button>
+  </form>
+  <section id="app" class="hidden">
+    <div class="card row">
+      <label class="f" style="flex:1">أنا السائق<select id="me"></select></label>
+      <div id="gpsState" class="muted" style="flex:1"></div>
+    </div>
+    <h2 style="margin:18px 0 6px">طلباتي الحالية</h2><div id="mine"></div>
+    <h2 style="margin:18px 0 6px">طلبات متاحة</h2><div id="avail"></div>
+    <h2 style="margin:18px 0 6px">اتسلمت (آخر 12 ساعة)</h2><div id="done"></div>
+  </section>
+</main>
+<input type="file" accept="image/*" capture="environment" id="cam" class="hidden">
+<script src="/js/common.js"></script>
+<script src="/js/driver.js"></script>
+</body>
+</html>
